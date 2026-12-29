@@ -42,9 +42,9 @@
         <div class="wrap">
           <div>
             <p class="eyebrow">Open source PaaS &middot; since 2012</p>
-            <h1>Heroku simplicity. Your Kubernetes. No vendor.</h1>
+            <h1>Deploy with one command.<br>Run on your own Kubernetes.</h1>
             <p class="lead">
-              Tsuru turns any Kubernetes cluster into a developer platform. Developers ship with one command and never write a line of complex YAML.
+              Inspired by the simplicity of Heroku, Tsuru turns any Kubernetes cluster into a developer platform. Developers never write a line of complex YAML.
               Platform teams get multi-tenancy, autoscaling, audit and multi-cluster control out of the box.
             </p>
             <div class="actions">
@@ -62,7 +62,7 @@
     --cpu 60% --min 2 --max 20
 
 <span class="c"># see what is going on</span>
-<span class="p">$</span> tsuru app log -a shop --follow</pre>
+<span class="p">$</span> tsuru log -a shop --follow</pre>
           </div>
         </div>
       </section>
@@ -71,7 +71,7 @@
         <div class="wrap">
           <ul>
             <li><strong>15th year</strong> shipping deploys, since 2012</li>
-            <li><strong>5,300+</strong> GitHub stars</li>
+            <li><strong>5,000</strong> applications in production at Globo</li>
             <li><strong>160+</strong> contributors</li>
             <li><strong>100%</strong> open source, BSD 3-Clause</li>
           </ul>
@@ -114,7 +114,7 @@
             </article>
             <article class="card">
               <h3>Routing and TLS, handled</h3>
-              <p>Works with ingress-nginx, Istio and the Gateway API. Add your own domains, and let cert-manager issue and renew the certificates.</p>
+              <p>Works with Ingress, Istio and the Gateway API. Add your own domains, and let cert-manager issue and renew the certificates.</p>
             </article>
             <article class="card">
               <h3>Audit and observability</h3>
@@ -130,20 +130,15 @@
           <h2>The PaaS you do not have to migrate away from</h2>
           <p class="lead">Hosted platforms change prices, plans and priorities. Tsuru runs on infrastructure you control, under a license that cannot be taken back.</p>
           <div class="grid">
-            <article class="card">
-              <p class="rival">Coming from Heroku</p>
-              <h3>Same workflow, active roadmap</h3>
-              <p>In February 2026 Heroku <a href="https://www.heroku.com/blog/an-update-on-heroku/">moved to a sustaining engineering model</a>. Tsuru keeps the Procfile and the one-command deploy that you know, and shipped four feature releases in the second half of 2026.</p>
-            </article>
-            <article class="card">
-              <p class="rival">Instead of Vercel, Render, Railway or Fly.io</p>
+            <article class="card wide">
+              <p class="rival">Instead of Heroku, Vercel, Render, Railway or Fly.io</p>
               <h3>Your cloud, your bill, your data</h3>
-              <p>Hosted platforms run your apps on their infrastructure and charge per seat or per usage. Tsuru runs where your data must stay, at the price your cloud provider charges, with no per-seat fee.</p>
+              <p>Hosted platforms run your apps on their infrastructure and charge per seat or per usage. Tsuru gives you the same workflow, with a Procfile and a one-command deploy, but it runs where your data must stay, at the price your cloud provider charges, with no per-seat fee.</p>
             </article>
             <article class="card">
               <p class="rival">Outgrowing Coolify, Dokku or CapRover</p>
               <h3>From one server to many clusters</h3>
-              <p>Single-server tools are a good start. Tsuru is for the next stage: hundreds of apps, many teams, several Kubernetes clusters, with quotas and permissions that hold.</p>
+              <p>Single-server tools are a good start. Tsuru is for the next stage: thousands of apps, many teams, several Kubernetes clusters, with quotas and permissions that hold.</p>
             </article>
             <article class="card">
               <p class="rival">Instead of raw Kubernetes, Helm and Argo CD</p>
@@ -167,7 +162,7 @@
       <section id="open-source">
         <div class="wrap">
           <p class="eyebrow">Open source, all of it</p>
-          <h2>No open core. No enterprise edition.</h2>
+          <h2>No enterprise edition.</h2>
           <p class="lead">
             Tsuru was born at Globo in 2012 and has run production workloads ever since. Every component is public under the BSD 3-Clause license,
             and every dependency is open source too.
@@ -191,52 +186,21 @@
         <div class="wrap">
           <p class="eyebrow">Get started</p>
           <h2>From empty cluster to first deploy</h2>
-          <ol class="steps">
-            <li>
-              <h3>Install Tsuru</h3>
-              <div class="terminal"><pre><span class="p">$</span> helm install tsuru \
-    oci://ghcr.io/tsuru/charts/tsuru-stack \
-    --create-namespace \
-    --namespace tsuru-system</pre></div>
-            </li>
-            <li>
-              <h3>Install the client</h3>
-              <div class="terminal"><pre><span class="p">$</span> curl -fsSL https://tsuru.io/get | bash
-
-<span class="c"># or, on macOS</span>
-<span class="p">$</span> brew tap tsuru/homebrew-tsuru
-<span class="p">$</span> brew install tsuru</pre></div>
-            </li>
-            <li>
-              <h3>Deploy</h3>
-              <div class="terminal"><pre><span class="p">$</span> tsuru app create example-go go
-<span class="p">$</span> tsuru deploy -a example-go .
-<span class="p">$</span> tsuru app info -a example-go</pre></div>
-            </li>
-          </ol>
-          <p class="more">
-            Full guides, with the steps between these commands:
-            <a href="https://docs.tsuru.io/getting_started/install_minikube/">local install with minikube</a> and
-            <a href="https://docs.tsuru.io/getting_started/install_gke/">Google Kubernetes Engine</a>.
-          </p>
+          <p class="lead">The guides take you from an empty Kubernetes cluster to a running app, step by step.</p>
+          <div class="actions">
+            <a class="button primary" href="https://docs.tsuru.io/getting_started/install_minikube/">Install locally with minikube</a>
+            <a class="button" href="https://docs.tsuru.io/getting_started/install_gke/">Install on Google Kubernetes Engine</a>
+            <a class="button" href="https://docs.tsuru.io/user_guides/install_client/">Install the client</a>
+          </div>
         </div>
       </section>
 
       <section id="trusted" class="trusted">
         <div class="wrap">
           <h2>Trusted in production</h2>
-          <p>A few of the companies and projects that use Tsuru:</p>
           <ul>
             <li><a href="https://www.globo.com/"><img src="resources/images/companies/globo.svg" alt="Globo" width="150" height="41"></a></li>
             <li><a href="https://www.quintoandar.com.br/"><img src="resources/images/companies/quintoandar.svg" alt="QuintoAndar" width="150" height="20"></a></li>
-            <li><a href="https://www.stone.com.br"><img src="resources/images/companies/stone.png" srcset="resources/images/companies/stone-2x.png 2x" alt="Stone"></a></li>
-            <li><a href="https://www.jumia.com/"><img src="resources/images/companies/jumia.png" srcset="resources/images/companies/jumia-2x.png 2x" alt="Jumia"></a></li>
-            <li><a href="https://www.hotelurbano.com"><img src="resources/images/companies/hu.png" srcset="resources/images/companies/hu-2x.png 2x" alt="Hotel Urbano"></a></li>
-            <li><a href="https://www.qdqmedia.com"><img src="resources/images/companies/qdqmedia.png" srcset="resources/images/companies/qdqmedia-2x.png 2x" alt="QDQ Media"></a></li>
-            <li><a href="https://www.eduk.com.br"><img src="resources/images/companies/eduk.png" srcset="resources/images/companies/eduk-2x.png 2x" alt="Eduk"></a></li>
-            <li><a href="https://rivendel.mandic.com.br/"><img src="resources/images/companies/rivendel.png" srcset="resources/images/companies/rivendel-2x.png 2x" alt="Rivendel"></a></li>
-            <li><a href="https://www.nuveo.com.br/"><img src="resources/images/companies/nuveo.png" srcset="resources/images/companies/nuveo-2x.png 2x" alt="Nuveo"></a></li>
-            <li><a href="https://filmow.com/"><img src="resources/images/companies/filmow.png" srcset="resources/images/companies/filmow-2x.png 2x" alt="Filmow"></a></li>
           </ul>
         </div>
       </section>
@@ -246,6 +210,30 @@
           <p class="eyebrow">Community</p>
           <h2>Built in the open, by the people who run it</h2>
           <p class="lead">Report a bug, fix one, improve the docs or just tell us what you think. Everything happens on GitHub, and contributions are welcome.</p>
+          <h3 class="people-title">Top contributors of the last three years</h3>
+          <ul class="people">
+            <li><a href="https://github.com/arthurcgc" title="arthurcgc"><img src="https://avatars.githubusercontent.com/u/31575324?s=128" alt="arthurcgc" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/ravilock" title="ravilock"><img src="resources/images/contributors/ravilock.jpg" alt="ravilock" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/gvicentin" title="gvicentin"><img src="resources/images/contributors/gvicentin.jpg" alt="gvicentin" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/aristidesneto" title="aristidesneto"><img src="https://avatars.githubusercontent.com/u/6685135?s=128" alt="aristidesneto" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/fbtravi" title="fbtravi"><img src="https://avatars.githubusercontent.com/u/946688?s=128" alt="fbtravi" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/mauri870" title="mauri870"><img src="https://avatars.githubusercontent.com/u/10168637?s=128" alt="mauri870" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/cesarpaiva" title="cesarpaiva"><img src="resources/images/contributors/cesarpaiva.jpg" alt="cesarpaiva" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/lbarrosby" title="lbarrosby"><img src="https://avatars.githubusercontent.com/u/70347936?s=128" alt="lbarrosby" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/jojozsh" title="jojozsh"><img src="https://avatars.githubusercontent.com/u/88212453?s=128" alt="jojozsh" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/iriscafe" title="iriscafe"><img src="https://avatars.githubusercontent.com/u/69083812?s=128" alt="iriscafe" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/reginaldosousa" title="reginaldosousa"><img src="https://avatars.githubusercontent.com/u/286649?s=128" alt="reginaldosousa" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/guilhermebr" title="guilhermebr"><img src="https://avatars.githubusercontent.com/u/331817?s=128" alt="guilhermebr" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/marciosobel" title="marciosobel"><img src="https://avatars.githubusercontent.com/u/37423513?s=128" alt="marciosobel" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/infezek" title="infezek"><img src="https://avatars.githubusercontent.com/u/32801516?s=128" alt="infezek" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/crgisch" title="crgisch"><img src="https://avatars.githubusercontent.com/u/5835309?s=128" alt="crgisch" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/prbn021" title="prbn021"><img src="https://avatars.githubusercontent.com/u/110939784?s=128" alt="prbn021" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/pauloricardokoch" title="pauloricardokoch"><img src="https://avatars.githubusercontent.com/u/2062180?s=128" alt="pauloricardokoch" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/elton-peixoto-lu" title="elton-peixoto-lu"><img src="https://avatars.githubusercontent.com/u/104030844?s=128" alt="elton-peixoto-lu" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/morpheu" title="morpheu"><img src="https://avatars.githubusercontent.com/u/55638?s=128" alt="morpheu" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/jbragagnolo" title="jbragagnolo"><img src="resources/images/contributors/jbragagnolo.jpg" alt="jbragagnolo" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/wpjunior" title="wpjunior"><img src="https://avatars.githubusercontent.com/u/691587?s=128" alt="wpjunior" width="56" height="56" loading="lazy"></a></li>
+          </ul>
           <div class="actions">
             <a class="button primary" href="https://github.com/tsuru/tsuru/issues">Open an issue on GitHub</a>
             <a class="button" href="https://github.com/tsuru">Browse the code</a>
