@@ -116,6 +116,14 @@ section { padding: 112px 0; position: relative; }
 .grid.three { margin-top: 20px; }
 .card.wide { grid-column: span 2; }
 
+/* For leaders: outcomes in a ruled grid, no cards */
+.leaders { border-top: 1px solid var(--line); }
+.outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.outcomes article { padding: 32px 28px 36px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.outcomes .kicker { display: inline-block; margin-bottom: 14px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.outcomes h3 { font-size: 1.3rem; letter-spacing: -0.02em; }
+.outcomes article > p:last-child { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
+
 /* Agents: who deploys -> tsuru API -> clusters */
 .agents { background: radial-gradient(800px 400px at 50% 0%, rgba(139, 124, 246, .12), transparent 70%); border-top: 1px solid var(--line); }
 .flow { display: grid; grid-template-columns: 1fr 64px 1.15fr 64px 1fr; align-items: center; margin-top: 56px; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-card); }
@@ -195,7 +203,7 @@ section { padding: 112px 0; position: relative; }
 @media (max-width: 960px) {
   section { padding: 80px 0; }
   .hero .wrap, .os { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .grid, .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid, .bento, .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats li:nth-child(3) { border-left: 0; }
   .stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -205,7 +213,7 @@ section { padding: 112px 0; position: relative; }
 }
 @keyframes flow-down { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
 @media (max-width: 640px) {
-  .grid, .bento { grid-template-columns: minmax(0, 1fr); }
+  .grid, .bento, .outcomes { grid-template-columns: minmax(0, 1fr); }
   .card.wide, .b-wide { grid-column: auto; }
   .site-nav { gap: 4px 16px; }
   .site-nav .gh span { display: none; }
