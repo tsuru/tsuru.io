@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <title>Tsuru: the open source engineering platform for your own Kubernetes</title>
-    <meta name="description" content="Tsuru is an open source engineering platform that runs on your own Kubernetes clusters. Developers and coding agents deploy with one command, inside the permissions you grant. Shipping deploys since 2012.">
+    <meta name="description" content="Tsuru is an open source engineering platform that runs on Kubernetes, in your datacenter or on a cloud provider. Developers and coding agents deploy with one command, inside the permissions you grant. Shipping deploys since 2012.">
     <meta name="keywords" content="tsuru, engineering platform, open source engineering platform, open source paas, self-hosted paas, kubernetes paas, heroku alternative, internal developer platform, platform engineering, coding agents, ai agents deploy, multi-cluster, autoscale, deploy">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta property="og:title" content="Tsuru: the open source engineering platform for your own Kubernetes">
@@ -48,7 +48,7 @@
             <a class="pill" href="#agents"><span>New</span> Built for coding agents, too &rarr;</a>
             <h1>Your Kubernetes,<br><span class="gradient">ready for every deploy.</span></h1>
             <p class="lead">
-              Tsuru is the open source engineering platform that runs on your own Kubernetes.
+              Tsuru is an open source engineering platform that runs on Kubernetes, in your datacenter or on a cloud provider.
               Developers and coding agents ship with one command. Platform teams keep RBAC, quotas, audit and rollback on every one of them.
             </p>
             <div class="actions">
@@ -172,10 +172,10 @@
             <div class="node">
               <p class="node-label">Where it runs</p>
               <ul class="chips">
-                <li>GKE</li>
-                <li>EKS</li>
                 <li>Your datacenter</li>
-                <li>Any Kubernetes</li>
+                <li>Any cloud provider</li>
+                <li>Many regions</li>
+                <li>Many clusters</li>
               </ul>
             </div>
           </div>
@@ -232,11 +232,11 @@
             </article>
             <article class="card">
               <h3>Multi-cluster, multi-cloud</h3>
-              <p>Manage apps across many clusters and regions from one control plane. Developers use the same commands everywhere.</p>
+              <p>One control plane. Multiple clusters, regions and clouds. Developers use the same commands everywhere.</p>
               <ul class="viz clusters" aria-hidden="true">
-                <li><i></i>gke-us-east1</li>
-                <li><i></i>eks-sa-east-1</li>
-                <li><i></i>onprem-rj</li>
+                <li><i></i>datacenter-rj</li>
+                <li><i></i>cloud-us-east</li>
+                <li><i></i>cloud-eu-west</li>
               </ul>
             </article>
             <article class="card">
@@ -389,6 +389,121 @@
         <nav aria-label="Footer"><a href="https://docs.tsuru.io/">Docs</a><a href="/media/">Media</a><a href="https://github.com/tsuru">GitHub</a></nav>
       </div>
     </footer>
+    <script>
+      // Replays the hero session like a live terminal. The static markup stays as the no-JS and reduced-motion version.
+      (() => {
+        const term = document.querySelector('.session pre');
+        if (!term || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        const show = (el, html) => { el.innerHTML = html; el.append(cursor); term.scrollTop = term.scrollHeight; };
+        const line = (cls, html = '') => {
+          const el = document.createElement('span');
+          el.className = cls ? 'ln ' + cls : 'ln';
+          term.append(el);
+          show(el, html);
+          return el;
+        };
+        const type = async (el, prefix, text, speed) => {
+          for (let i = 1; i <= text.length; i++) {
+            show(el, prefix + esc(text.slice(0, i)));
+            await sleep(speed + Math.random() * speed);
+          }
+        };
+        const cmd = async text => { await type(line(), '<span class="p">$</span> ', text, 16); await sleep(450); };
+        const act = text => line('', '<span class="a"> ---&gt;</span> ' + esc(text));
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+        const pods = ['x2k9p', 'm7q4z', 'r8d2w', 'c5n7v', 'h3j6t', 'q9w1e'];
+        const reqs = [['POST', '/checkout', 201], ['GET', '/cart', 200], ['GET', '/products/42', 200], ['GET', '/healthcheck', 200], ['POST', '/cart/items', 201]];
+
+        async function session() {
+          term.textContent = '';
+          await sleep(500);
+          await type(line('you'), '<b>&gt;</b> ', 'ship the checkout fix and get it ready for Friday', 30);
+          await sleep(800);
+          line('say', "I'll deploy this directory to <em>shop</em>, then raise the autoscale limit.");
+          await sleep(1000);
+
+          await cmd('tsuru deploy -a shop .');
+          line('out', "Deploying using app's platform...");
+          await sleep(400);
+          const upload = line('out');
+          for (let p = 0; p <= 100; p += 12.5) {
+            show(upload, 'Uploading files (0.42MB)... ' + p.toFixed(2) + '%' + (p < 100 ? ' (' + (0.16 + Math.random() * 0.08).toFixed(2) + 'MB/s)' : ''));
+            await sleep(200);
+          }
+          for (let d = 0; d < 4; d++) {
+            show(upload, 'Uploading files (0.42MB)... 100.00% Processing' + '.'.repeat(d));
+            await sleep(400);
+          }
+          line('sec', '---- Starting container image build for app "shop" ----');
+          await sleep(300);
+          act('Starting container image build');
+          await sleep(1800);
+          act('Container image build finished');
+          await sleep(500);
+          line('sec', '---- Updating units [web] [version 42] ----');
+          await sleep(300);
+          act('Waiting for units to be ready [web] [version 42]');
+          await sleep(700);
+          act('6 of 6 new units created');
+          for (const n of [2, 4, 6]) {
+            await sleep(650);
+            act(n + ' of 6 new units ready');
+          }
+          await sleep(400);
+          act('All units ready');
+          await sleep(300);
+          line('ok', 'OK');
+          await sleep(1100);
+
+          // the simplified view (-s) of tsuru-client, as its template prints it, without the internal address line that does not fit the box
+          await cmd('tsuru info -a shop -s');
+          const info = [
+            'Application:  shop',
+            'Created by:   ana@acme.com',
+            'Platform:     python',
+            'Plan:         c1m1',
+            'Pool:         prod (kubernetes | cluster: datacenter-rj)',
+            'Teams:        store (owner)',
+            '',
+            'Cluster External Addresses:  http://shop.acme.com (cname)',
+            '                             http://shop.prod.acme.com',
+            '',
+            'Units: 6',
+          ];
+          for (const text of info) { line('', esc(text) || ' '); await sleep(30); } // ' ' keeps blank lines visible
+          for (const text of [
+            '+-----------+-------+----------+---------------+------------+',
+            '| Process   | Ready | Restarts | Avg CPU (abs) | Avg Memory |',
+            '+-----------+-------+----------+---------------+------------+',
+            '| web (v42) | 6/6   | 0        | 18%           | 142Mi      |',
+            '+-----------+-------+----------+---------------+------------+',
+          ]) { line('tbl', esc(text).replace(/[+|-]+/g, m => '<span class="b">' + m + '</span>')); await sleep(30); }
+          await sleep(3200);
+
+          await cmd('tsuru autoscale set -a shop -p web \\\n    --cpu 60% --min 2 --max 40');
+          line('out', 'Unit auto scale successfully set.');
+          await sleep(1000);
+
+          await cmd('tsuru log -a shop -f --no-date');
+          for (let i = 0; i < 16; i++) {
+            const [method, path, status] = pick(reqs);
+            line('', '<span class="src">[web][shop-web-6d8f7c9b4-' + pick(pods) + ']:</span> ' + method + ' ' + path + ' ' + status + ' ' + (18 + Math.floor(Math.random() * 60)) + 'ms');
+            await sleep(250 + Math.random() * 900);
+          }
+          await sleep(1500);
+        }
+
+        document.fonts.ready.then(async () => {
+          term.style.height = term.offsetHeight + 'px'; // keep the static size, so the page does not jump
+          term.closest('.session').classList.add('live');
+          for (;;) await session();
+        });
+      })();
+    </script>
     <link rel="stylesheet" media="print" href="resources/styles/print.css">
   </body>
 </html>

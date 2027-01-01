@@ -94,8 +94,11 @@ section { padding: 112px 0; position: relative; }
 .ln.sec { color: var(--heading); font-weight: 500; }
 .ln.ok { color: var(--accent); font-weight: 500; }
 .session .a { color: var(--accent); }
+.session .b { color: #55556e; } /* table borders */
 .session .src { color: #60a5fa; } /* tsuru log prints its prefix in blue */
 .session .p { color: var(--accent); user-select: none; }
+.session.live pre { overflow-y: hidden; -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
+.session.live .ln { opacity: 1; transform: none; animation: none; }
 .cursor { display: inline-block; width: 8px; height: 1.05em; margin-left: 4px; vertical-align: -2px; background: var(--accent); animation: blink 1s steps(1) infinite; }
 @keyframes line-in { to { opacity: 1; transform: none; } }
 @keyframes blink { 50% { opacity: 0; } }
