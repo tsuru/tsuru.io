@@ -1,14 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="description" content="Tsuru is an extensible and open source Platform as a Service (Paas) that uses Docker to make deploys simple and fast.">
-    <meta name="keywords" content="tsuru, software open source, open source, paas, private paas, docker, docker container, auto scale, cloud, cloud computing, plataform as a service, deploy, deployment, paas iaas, iaas paas, cloud iaas, cloud computing iaas, paas saas iaas">
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta property="og:image" content="https://tsuru.io/resources/images/icons/tsuru-fb-icon.png" />
-    <title>Tsuru</title>
-    <link rel="stylesheet" href="resources/styles/font-awesome.css" />
-    <link rel="stylesheet" href="resources/styles/application.css" />
+    <title>Tsuru: the open source engineering platform for your own Kubernetes</title>
+    <meta name="description" content="Tsuru is an open source engineering platform that runs on Kubernetes, in your datacenter or on a cloud provider. Developers and coding agents deploy with one command, inside the permissions you grant. Shipping deploys since 2012.">
+    <meta name="keywords" content="tsuru, engineering platform, open source engineering platform, open source paas, self-hosted paas, kubernetes paas, heroku alternative, internal developer platform, platform engineering, coding agents, ai agents deploy, multi-cluster, autoscale, deploy">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="Tsuru: the open source engineering platform for your own Kubernetes">
+    <meta property="og:description" content="One command deploys, for developers and for coding agents. Autoscale, rollbacks, RBAC, audit and multi-cluster are built in. 100% open source, since 2012.">
+    <meta property="og:url" content="https://tsuru.io/">
+    <meta property="og:image" content="https://tsuru.io/resources/images/icons/tsuru-fb-icon.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="resources/styles/landing.css">
   </head>
   <body>
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-6912161-11"></script>
@@ -19,215 +25,485 @@
 
       gtag('config', 'UA-6912161-11');
     </script>
-    <header id="header" class="section">
-      <div class="container">
-        <h1 class="brand">
-          <a href="/">
-            <img class="brand-image" src="resources/images/brand.svg" alt="Tsuru" />
-            <span class="brand-name">Tsuru</span>
-          </a>
-        </h1>
-        <button class="navigation-button" id="navigation-button">
-          <div class="burger-layer"></div>
-        </button>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="resources/images/brand.svg" alt="Tsuru" width="124" height="26"></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#outcomes">Outcomes</a>
+          <a href="#agents">Agents</a>
+          <a href="#features">Platform</a>
+          <a href="#why">Why Tsuru</a>
+          <a href="https://docs.tsuru.io/">Docs</a>
+          <a class="gh" href="https://github.com/tsuru/tsuru">GitHub <span>5.3k</span></a>
+          <a class="button primary small" href="#start">Get started</a>
+        </nav>
       </div>
-      <nav class="navigation" id="navigation">
-        <ul class="navigation-items">
-          <li class="navigation-item navigation-self">Home</li>
-          <li class="navigation-item">
-            <a class="navigation-link" href="https://docs.tsuru.io/" title="Documentation">Documentation</a>
-          </li>
-          <li class="navigation-item">
-            <a class="navigation-link" href="https://tsuru.io/media/" title="Media">Media</a>
-          </li>
-          <li class="navigation-item">
-            <a class="navigation-link" href="https://blog.tsuru.io" title="Blog">Blog</a>
-          </li>
-          <li class="navigation-item">
-            <a class="navigation-link" href="https://github.com/tsuru" target="_blank" title="Code">Code</a>
-          </li>
-        </ul>
-      </nav>
     </header>
-    <section id="hero" class="section">
-      <div class="container">
-        <p>Tsuru is an open source Platform as a Service software, focused in Developer productivity.</p>
-        <div class="try">
-          <a href="#" class="button" id="try-button">
-            Try tsuru <span class="caret"></span>
-          </a>
-          <ul class="dropdown-menu" id="dropdown-menu">
-             <li>
-               <a class="dropdown-menu-link" target="_blank" href="https://tsuru.github.io/docs/getting_started/install_minikube/">
-                 Install local with minikube
-               </a>
-             </li>
-             <li>
-               <a class="dropdown-menu-link" target="_blank" href="https://tsuru.github.io/docs/getting_started/install_gke/">
-                 Install on Google Kubernetes Engine
-               </a>
-             </li>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-copy">
+            <a class="pill" href="#agents"><span>New</span> Built for coding agents, too &rarr;</a>
+            <h1>Your Kubernetes,<br><span class="gradient">ready for every deploy.</span></h1>
+            <p class="lead">
+              Tsuru is an open source engineering platform that runs on Kubernetes, in your datacenter or on a cloud provider.
+              Developers and coding agents ship with one command. Platform teams keep RBAC, quotas, audit and rollback on every one of them.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="#start">Get started</a>
+              <a class="button" href="https://github.com/tsuru/tsuru">Star on GitHub</a>
+            </div>
+            <div class="proof">
+              <span>In production at</span>
+              <img src="resources/images/companies/globo.svg" alt="Globo" width="96" height="26">
+              <img src="resources/images/companies/quintoandar.svg" alt="QuintoAndar" width="118" height="16">
+            </div>
+          </div>
+
+          <div class="session" role="img" aria-label="A coding agent session: the developer asks the agent to ship a fix, and the agent deploys with tsuru deploy, raises the autoscale limit and follows the logs">
+            <div class="session-bar"><i></i><i></i><i></i><span>agent &middot; ~/shop</span></div>
+<pre><span class="ln you" style="--d:0"><b>&gt;</b> ship the checkout fix and get it ready for Friday</span>
+<span class="ln say" style="--d:1">I'll deploy this directory to <em>shop</em>, then raise the autoscale limit.</span>
+<span class="ln" style="--d:2"><span class="p">$</span> tsuru deploy -a shop .</span>
+<span class="ln out" style="--d:3">Deploying using app's platform...</span>
+<span class="ln out" style="--d:4">Uploading files (0.42MB)... 100.00% Processing...</span>
+<span class="ln sec" style="--d:5">---- Starting container image build for app "shop" ----</span>
+<span class="ln" style="--d:6"><span class="a"> ---&gt;</span> Starting container image build</span>
+<span class="ln" style="--d:7"><span class="a"> ---&gt;</span> Container image build finished</span>
+<span class="ln sec" style="--d:8">---- Updating units [web] [version 42] ----</span>
+<span class="ln" style="--d:9"><span class="a"> ---&gt;</span> 6 of 6 new units ready</span>
+<span class="ln" style="--d:10"><span class="a"> ---&gt;</span> All units ready</span>
+<span class="ln ok" style="--d:11">OK</span>
+<span class="ln" style="--d:12"><span class="p">$</span> tsuru autoscale set -a shop -p web \
+    --cpu 60% --min 2 --max 40</span>
+<span class="ln out" style="--d:13">Unit auto scale successfully set.</span>
+<span class="ln" style="--d:14"><span class="p">$</span> tsuru log -a shop -f --no-date</span>
+<span class="ln" style="--d:15"><span class="src">[web][shop-web-6d8f7c9b4-x2k9p]:</span> POST /checkout 200 41ms</span>
+<span class="ln" style="--d:16"><span class="src">[web][shop-web-6d8f7c9b4-m7q4z]:</span> POST /checkout 200 38ms<span class="cursor"></span></span></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Project numbers">
+        <div class="wrap">
+          <ul>
+            <li><strong>15th year</strong> shipping deploys, since 2012</li>
+            <li><strong>5,000</strong> applications in production at Globo</li>
+            <li><strong>160+</strong> contributors</li>
+            <li><strong>100%</strong> open source, BSD 3-Clause</li>
           </ul>
         </div>
-      </div>
-    </section>
-    <main id="content">
-      <article id="features" class="content-section section">
-        <div class="content-container container">
-          <header class="section-header">
-            <h2 class="section-title">Features</a2>
-          </header>
-          <section class="feature column">
-            <header class="feature-header">
-              <img src="resources/images/icons/techs-icon.svg" alt="Ruby, Python and Java programming languages icons" />
-              <h2 class="section-subtitle feature-title">Run anything</h2>
-            </header>
-            <p class="feature-description">
-              Tsuru goes beyond 12 factor apps. Run any application written in any language or framework.
-            </p>
-          </section>
-          <section class="feature column">
-            <header class="feature-header">
-              <img src="resources/images/icons/rocket-icon.svg" alt="Rocket Rising" />
-              <h2 class="section-subtitle feature-title">Deploy fast and safe</h2>
-            </header>
-            <p class="feature-description">
-              The deploy process is really simple with just one commmand.
-            </p>
-          </section>
-          <section class="feature column">
-            <header class="feature-header">
-              <img src="resources/images/icons/scale-icon.svg" alt="Evolving graph" />
-              <h2 class="section-subtitle feature-title">Scale</h2>
-            </header>
-            <p class="feature-description">
-              Grow your application dynamically allocating resources with ease.
-            </p>
-          </section>
-        </div>
-        <div class="content-container container">
-          <section class="feature column">
-            <header class="feature-header">
-              <img src="resources/images/icons/optimize-icon.svg" alt="Speedometer" />
-              <h2 class="section-subtitle feature-title">Developer Velocity</h2>
-            </header>
-            <p class="feature-description">
-              Let your developers code and understand the business instead of solving infrastructure problems or handling large configuration files.
-            </p>
-          </section>
-          <section class="feature column">
-            <header class="feature-header">
-              <img src="resources/images/icons/cncf-icon-black.svg" alt="Cloud Native Computing Foundation" height="100px" />
-              <h2 class="section-subtitle feature-title">CNCF Integrated</h2>
-            </header>
-            <p class="feature-description">
-              We built the platform as a service atop of battle tested technologies from <a href="https://cncf.io">Cloud Native Computing Foundation</a> stack.
-            </p>
-          </section>
-          <section class="feature column">
-            <header class="feature-header">
-              <img src="resources/images/icons/cloud.svg" alt="Cloud Native Computing Foundation" height="100px" />
-              <h2 class="section-subtitle feature-title">Multi Cluster/Region</h2>
-            </header>
-            <p class="feature-description">
-              Manage your distributed apps in many kubernetes clusters/regions with a single point of control.
-            </p>
-           </section>
-        </div>
-      </article>
-      <article id="trusted" class="content-section section">
-        <div class="content-container container">
-          <header class="section-header">
-            <h2 class="section-title">Trusted by</h2>
-          </header>
-          <p class="section-leader">
-            These are just a few companies and projects that are using tsuru:
+      </section>
+
+      <section id="outcomes" class="leaders">
+        <div class="wrap">
+          <p class="eyebrow">Outcomes</p>
+          <h2>Faster delivery, predictable cost,<br><span class="gradient">less risk.</span></h2>
+          <p class="lead">
+            Tsuru gives every team the same paved road to production. Developers spend their time on the product, the platform team runs one platform instead of many scripts, and the company keeps control of its cloud, its data and its bill.
           </p>
-          <ul class="trusted">
-            <li class="trusted-item gcom">
-              <a href="https://www.globo.com/" target="_blank">
-                <img src="resources/images/companies/globo.svg" alt="Globo company logo">
-              </a>
-            </li>
-            <li class="trusted-item qdq">
-              <a href="https://www.qdqmedia.com" target="_blank">
-                <img src="resources/images/companies/qdqmedia.png" srcset="resources/images/companies/qdqmedia-2x.png 2x" alt="QDQ Media company logo">
-              </a>
-            </li>
-            <li class="trusted-item hu">
-              <a href="https://www.hotelurbano.com" target="_blank">
-                <img src="resources/images/companies/hu.png" srcset="resources/images/companies/hu-2x.png 2x" alt="Hotel Urbano company logo">
-              </a>
-            </li>
-            <li class="trusted-item eduk">
-              <a href="https://www.eduk.com.br" target="_blank">
-                <img src="resources/images/companies/eduk.png" srcset="resources/images/companies/eduk-2x.png 2x" alt="Eduk company logo">
-              </a>
-            </li>
-            <li class="trusted-item rivendel">
-              <a href="https://rivendel.mandic.com.br/" target="_blank">
-                <img src="resources/images/companies/rivendel.png" srcset="resources/images/companies/rivendel-2x.png 2x" alt="Rivendel company logo">
-              </a>
-            </li>
-            <li class="trusted-item nuveo">
-              <a href="https://www.nuveo.com.br/" target="_blank">
-                <img src="resources/images/companies/nuveo.png" srcset="resources/images/companies/nuveo-2x.png 2x" alt="Nuveo company logo">
-              </a>
-            </li>
-            <li class="trusted-item filmow">
-              <a href="https://filmow.com/" target="_blank">
-                <img src="resources/images/companies/filmow.png" srcset="resources/images/companies/filmow-2x.png 2x" alt="Filmow company logo">
-              </a>
-              <li class="trusted-item jumia">
-                <a href="https://www.jumia.com/" target="_blank">
-                  <img src="resources/images/companies/jumia.png" srcset="resources/images/companies/jumia-2x.png 2x" alt="Jumia company logo">
-                </a>
-              </li>
-              <li class="trusted-item stone">
-                <a href="https://www.stone.com.br" target="_blank">
-                  <img src="resources/images/companies/stone.png" srcset="resources/images/companies/stone-2x.png 2x" alt="Stone company logo">
-                </a>
-              </li>
-            </li>
-          </ul>
+          <div class="outcomes">
+            <article>
+              <p class="kicker">Developer velocity</p>
+              <h3>Teams ship features, not infrastructure</h3>
+              <p>Developers create apps, bind databases and add domains on their own, with no ticket to the platform team. They do not need to learn Kubernetes to deploy.</p>
+            </article>
+            <article>
+              <p class="kicker">Scale</p>
+              <h3>One platform for thousands of apps</h3>
+              <p>At Globo, Tsuru runs 5,000 applications. New teams, regions and clusters join the same control plane, so a new product does not need a new platform.</p>
+            </article>
+            <article>
+              <p class="kicker">Cost control</p>
+              <h3>Your cloud price, no per-seat fee</h3>
+              <p>Apps run in your own cloud accounts. Plans and quotas limit what each team can use, and autoscaling gives the capacity back after a peak.</p>
+            </article>
+            <article>
+              <p class="kicker">Governance</p>
+              <h3>Control over every change</h3>
+              <p>Single sign-on over OIDC, permissions per team and an audit event for every change. Data stays in your infrastructure, in the regions you choose.</p>
+            </article>
+            <article>
+              <p class="kicker">No lock-in</p>
+              <h3>Open standards you can leave</h3>
+              <p>Tsuru is open source under the BSD 3-Clause license and creates plain Kubernetes resources. No vendor decides your roadmap or your price.</p>
+            </article>
+            <article>
+              <p class="kicker">Proven</p>
+              <h3>15 years in production</h3>
+              <p>Tsuru was born at Globo in 2012, the largest media group in Latin America, and has run its production workloads ever since.</p>
+            </article>
+          </div>
         </div>
-      </article>
-      <article id="community" class="content-section section">
-        <div class="content-container container">
-          <header class="section-header">
-            <h2 class="section-title">Community</h2>
-          </header>
-          <p class="section-leader">
-            Tsuru is an open source project and, as such, we welcome contributions. Feel free to report or fix bugs, contribute to the documentation, or just give your opinion about the software.
+      </section>
+
+      <section id="agents" class="agents">
+        <div class="wrap">
+          <p class="eyebrow">AI coding agents</p>
+          <h2>Give your agents a platform,<br>not <code>cluster-admin</code>.</h2>
+          <p class="lead">
+            Claude Code, Cursor, Codex and any agent that runs a shell already know how to use a CLI.
+            With Tsuru, that CLI is the whole platform, and every call goes through the same permissions and audit trail as your team.
           </p>
-          <ul class="social container">
-            <li class="social-item column">
-              <a class="social-link" href="https://github.com/tsuru" target="_blank" title="Tsuru on GitHub">
-                <i class="social-icon icon fa fa-github"></i> GitHub
-              </a>
-            </li>
-            <li class="social-item column">
-              <a class="social-link" href="https://gitter.im/tsuru/tsuru" target="_blank" title="Tsuru on Gitter">
-                <i class="social-icon icon fa fa-comments"></i> Talk to us on Gitter
-              </a>
-            </li>
-            <li class="social-item column">
-              <a class="social-link" href="https://twitter.com/tsurupaas" target="_blank" title="Tsuru on twitter">
-                <i class="social-icon icon fa fa-twitter"></i> Twitter
-              </a>
-            </li>
-            <li class="social-item column">
-              <a class="social-link" href="https://groups.google.com/forum/?fromgroups#!forum/tsuru-users" target="_blank" title="Tsuru general mailing list">
-                <i class="social-icon icon fa fa-envelope"></i> General mailing list
-              </a>
-            </li>
+
+          <div class="flow">
+            <div class="node">
+              <p class="node-label">Who deploys</p>
+              <ul class="chips">
+                <li>Developers</li>
+                <li>Coding agents</li>
+                <li>CI pipelines</li>
+                <li>Terraform</li>
+              </ul>
+            </div>
+            <div class="arrow" aria-hidden="true"></div>
+            <div class="node core">
+              <img src="resources/images/brand.svg" alt="Tsuru API" width="96" height="20">
+              <ul class="checks">
+                <li>RBAC per team, pool and app</li>
+                <li>Plans and quotas</li>
+                <li>Every write is an audit event</li>
+                <li>Rollback to any version</li>
+              </ul>
+            </div>
+            <div class="arrow" aria-hidden="true"></div>
+            <div class="node">
+              <p class="node-label">Where it runs</p>
+              <ul class="chips">
+                <li>Your datacenter</li>
+                <li>Any cloud provider</li>
+                <li>Many regions</li>
+                <li>Many clusters</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid three">
+            <article class="card">
+              <h3>One command, not a folder of YAML</h3>
+              <p>An agent does not need to write a Deployment, a Service, an Ingress and an autoscaler. <code>tsuru deploy</code> builds the image and creates them.</p>
+            </article>
+            <article class="card">
+              <h3>Permissions you decide</h3>
+              <p>Give an agent a token for one team and one pool. It can deploy and scale its apps, and nothing else.</p>
+            </article>
+            <article class="card">
+              <h3>Mistakes you can undo</h3>
+              <p>Every action is recorded as an event that you can query or send to a webhook. A bad deploy goes back to an earlier version in seconds.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="wrap">
+          <p class="eyebrow">The platform</p>
+          <h2>A complete platform, not a deploy script</h2>
+          <p class="lead">Everything a team needs to take code to production and keep it there, behind one CLI, one API and one web console.</p>
+
+          <div class="bento">
+            <article class="card b-wide">
+              <h3>Deploy any way you want</h3>
+              <p>Push source code for Python, Node.js, Go, Ruby, PHP, Java and more. Or bring a Dockerfile. Or deploy an image your CI already built. BuildKit does the builds inside your cluster.</p>
+              <div class="viz modes" aria-hidden="true">
+                <code><span class="p">$</span> tsuru deploy -a shop .</code>
+                <code><span class="p">$</span> tsuru deploy -a shop --dockerfile Dockerfile .</code>
+                <code><span class="p">$</span> tsuru deploy -a shop --image ghcr.io/acme/shop:v42</code>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Canary releases and instant rollback</h3>
+              <p>Run several versions side by side and choose which ones receive traffic. A failed deploy rolls back by itself.</p>
+              <div class="viz versions" aria-hidden="true">
+                <div><span>v41</span><i style="--w:90%"></i><b>90%</b></div>
+                <div class="new"><span>v42</span><i style="--w:10%"></i><b>10%</b></div>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Autoscale on what matters</h3>
+              <p>Scale on CPU, on a schedule for known peaks, or on any Prometheus query, powered by KEDA.</p>
+              <svg class="viz spark" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#33dd99" stop-opacity=".35"/><stop offset="1" stop-color="#33dd99" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 50 H30 V44 H55 V30 H80 V14 H120 V22 H145 V38 H170 V46 H200 V60 H0Z" fill="url(#sg)"/>
+                <path d="M0 50 H30 V44 H55 V30 H80 V14 H120 V22 H145 V38 H170 V46 H200" fill="none" stroke="#33dd99" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </article>
+            <article class="card">
+              <h3>Multi-cluster, multi-cloud</h3>
+              <p>One control plane. Multiple clusters, regions and clouds. Developers use the same commands everywhere.</p>
+              <ul class="viz clusters" aria-hidden="true">
+                <li><i></i>datacenter-rj</li>
+                <li><i></i>cloud-us-east</li>
+                <li><i></i>cloud-eu-west</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Built for many teams</h3>
+              <p>Teams, pools, plans and quotas keep tenants apart. Fine-grained RBAC decides who can do what. Sign in with your identity provider over OIDC.</p>
+            </article>
+            <article class="card">
+              <h3>Services, bound in one command</h3>
+              <p>Offer databases, queues, caches or any cloud service through the Service API. <code>tsuru service instance bind</code> injects the credentials.</p>
+            </article>
+            <article class="card">
+              <h3>Jobs and cronjobs</h3>
+              <p>Migrations, nightly reports and batch work run as first-class jobs, with the same teams, plans and service bindings as apps.</p>
+            </article>
+            <article class="card">
+              <h3>Routing and TLS, handled</h3>
+              <p>Works with Ingress, Istio and the Gateway API. Add your own domains, and cert-manager issues and renews the certificates.</p>
+            </article>
+            <article class="card b-wide">
+              <h3>Audit and observability</h3>
+              <p>Every write is an event you can query or send to a webhook, whether a person, a pipeline or an agent made it. Logs come from one command, metrics go to Prometheus and traces to OpenTelemetry.</p>
+              <ul class="viz events" aria-hidden="true">
+                <li><em>14:02</em><b>app.deploy</b><span>shop &middot; token agent-store</span></li>
+                <li><em>14:03</em><b>app.update.unit.autoscale.add</b><span>shop &middot; token agent-store</span></li>
+                <li><em>14:10</em><b>app.update.deploy.rollback</b><span>shop &middot; ana@store</span></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>A web console, too</h3>
+              <p>Apps, jobs, deploys, logs, services and clusters in the browser, with the same sign-in and permissions as the CLI.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" class="versus">
+        <div class="wrap">
+          <p class="eyebrow">Why Tsuru in 2026</p>
+          <h2>The platform you do not have to migrate away from</h2>
+          <p class="lead">Hosted platforms change prices, plans and priorities. Tsuru runs on infrastructure you control, under a license that cannot be taken back.</p>
+          <div class="grid">
+            <article class="card wide">
+              <p class="rival">Instead of Heroku, Vercel, Render, Railway or Fly.io</p>
+              <h3>Your cloud, your bill, your data</h3>
+              <p>Hosted platforms run your apps on their infrastructure and charge per seat or per usage. Tsuru gives you the same workflow, with a Procfile and a one-command deploy, but it runs where your data must stay, at the price your cloud provider charges, with no per-seat fee.</p>
+            </article>
+            <article class="card">
+              <p class="rival">Outgrowing Coolify, Dokku or CapRover</p>
+              <h3>From one server to many clusters</h3>
+              <p>Single-server tools are a good start. Tsuru is for the next stage: thousands of apps, many teams, several Kubernetes clusters, with quotas and permissions that hold.</p>
+            </article>
+            <article class="card">
+              <p class="rival">Instead of raw Kubernetes, Helm and Argo CD</p>
+              <h3>Two commands replace a folder of manifests</h3>
+              <p><code>tsuru app create</code> and <code>tsuru deploy</code> build the image and create the Deployment, Service, Ingress, autoscaler and certificate. They are plain Kubernetes resources, so <code>kubectl</code> still works on them.</p>
+            </article>
+            <article class="card">
+              <p class="rival">Instead of OpenShift or Cloud Foundry</p>
+              <h3>No subscription, small footprint</h3>
+              <p>No license to negotiate. The control plane is an API server, MongoDB, a registry and a router, installed with one Helm chart.</p>
+            </article>
+            <article class="card">
+              <p class="rival">Ready for CI and coding agents</p>
+              <h3>Everything is an API call</h3>
+              <p>The CLI, the documented REST API and the Terraform provider cover every operation, so pipelines and agents can deploy, scale and roll back within the permissions you grant.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="open-source">
+        <div class="wrap os">
+          <div>
+            <p class="eyebrow">Open source</p>
+            <h2>Open source, from day one.</h2>
+            <p class="lead">
+              Tsuru was born at Globo in 2012 and has run production workloads ever since. Every component is public under the BSD 3-Clause license,
+              and every dependency is open source too.
+            </p>
+            <div class="big-stars"><strong>5,300+</strong> stars on GitHub</div>
+          </div>
+          <ul class="repos">
+            <li><a href="https://github.com/tsuru/tsuru">tsuru</a> The API server and control plane</li>
+            <li><a href="https://github.com/tsuru/tsuru-client">tsuru-client</a> The command line tool</li>
+            <li><a href="https://github.com/tsuru/tsuru-ui">tsuru-ui</a> The web console</li>
+            <li><a href="https://github.com/tsuru/deploy-agent">deploy-agent</a> Image builds with BuildKit</li>
+            <li><a href="https://github.com/tsuru/kubernetes-router">kubernetes-router</a> Ingress, Istio and Gateway API</li>
+            <li><a href="https://github.com/tsuru/platforms">platforms</a> Official language platforms</li>
+            <li><a href="https://github.com/tsuru/charts">charts</a> Helm charts to install everything</li>
+            <li><a href="https://github.com/tsuru/terraform-provider-tsuru">terraform-provider-tsuru</a> Apps, jobs and clusters as code</li>
+            <li><a href="https://github.com/tsuru/rpaas-operator">rpaas-operator</a> Reverse proxy as a service</li>
+            <li><a href="https://github.com/tsuru/acl-operator">acl-operator</a> Network access rules between apps</li>
           </ul>
         </div>
-      </article>
+      </section>
+
+      <section id="community" class="community">
+        <div class="wrap">
+          <p class="eyebrow">Community</p>
+          <h2>Built in the open, by the people who run it</h2>
+          <p class="lead">Report a bug, fix one, improve the docs or just tell us what you think. Everything happens on GitHub, and contributions are welcome.</p>
+          <h3 class="people-title">Top contributors of the last three years</h3>
+          <ul class="people">
+            <li><a href="https://github.com/arthurcgc" title="arthurcgc"><img src="https://avatars.githubusercontent.com/u/31575324?s=128" alt="arthurcgc" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/ravilock" title="ravilock"><img src="resources/images/contributors/ravilock.jpg" alt="ravilock" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/gvicentin" title="gvicentin"><img src="resources/images/contributors/gvicentin.jpg" alt="gvicentin" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/aristidesneto" title="aristidesneto"><img src="https://avatars.githubusercontent.com/u/6685135?s=128" alt="aristidesneto" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/fbtravi" title="fbtravi"><img src="https://avatars.githubusercontent.com/u/946688?s=128" alt="fbtravi" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/mauri870" title="mauri870"><img src="https://avatars.githubusercontent.com/u/10168637?s=128" alt="mauri870" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/cesarpaiva" title="cesarpaiva"><img src="resources/images/contributors/cesarpaiva.jpg" alt="cesarpaiva" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/lbarrosby" title="lbarrosby"><img src="https://avatars.githubusercontent.com/u/70347936?s=128" alt="lbarrosby" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/jojozsh" title="jojozsh"><img src="https://avatars.githubusercontent.com/u/88212453?s=128" alt="jojozsh" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/iriscafe" title="iriscafe"><img src="https://avatars.githubusercontent.com/u/69083812?s=128" alt="iriscafe" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/reginaldosousa" title="reginaldosousa"><img src="https://avatars.githubusercontent.com/u/286649?s=128" alt="reginaldosousa" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/guilhermebr" title="guilhermebr"><img src="https://avatars.githubusercontent.com/u/331817?s=128" alt="guilhermebr" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/marciosobel" title="marciosobel"><img src="https://avatars.githubusercontent.com/u/37423513?s=128" alt="marciosobel" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/infezek" title="infezek"><img src="https://avatars.githubusercontent.com/u/32801516?s=128" alt="infezek" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/crgisch" title="crgisch"><img src="https://avatars.githubusercontent.com/u/5835309?s=128" alt="crgisch" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/prbn021" title="prbn021"><img src="https://avatars.githubusercontent.com/u/110939784?s=128" alt="prbn021" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/pauloricardokoch" title="pauloricardokoch"><img src="https://avatars.githubusercontent.com/u/2062180?s=128" alt="pauloricardokoch" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/elton-peixoto-lu" title="elton-peixoto-lu"><img src="https://avatars.githubusercontent.com/u/104030844?s=128" alt="elton-peixoto-lu" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/morpheu" title="morpheu"><img src="https://avatars.githubusercontent.com/u/55638?s=128" alt="morpheu" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/jbragagnolo" title="jbragagnolo"><img src="resources/images/contributors/jbragagnolo.jpg" alt="jbragagnolo" width="56" height="56" loading="lazy"></a></li>
+            <li><a href="https://github.com/wpjunior" title="wpjunior"><img src="https://avatars.githubusercontent.com/u/691587?s=128" alt="wpjunior" width="56" height="56" loading="lazy"></a></li>
+          </ul>
+          <div class="actions">
+            <a class="button" href="https://github.com/tsuru/tsuru/issues">Open an issue on GitHub</a>
+            <a class="button" href="https://github.com/tsuru">Browse the code</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="start" class="cta">
+        <div class="wrap">
+          <h2>From empty cluster<br><span class="gradient">to first deploy.</span></h2>
+          <p class="lead">The guides take you from an empty Kubernetes cluster to a running app, step by step.</p>
+          <div class="actions">
+            <a class="button primary" href="https://docs.tsuru.io/getting_started/install_minikube/">Install locally with minikube</a>
+            <a class="button" href="https://docs.tsuru.io/getting_started/install_gke/">Install on GKE</a>
+            <a class="button" href="https://docs.tsuru.io/user_guides/install_client/">Install the client</a>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer id="footer"></footer>
-    <link rel="stylesheet" media="print" href="resources/styles/print.css" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <script src="resources/js/tsuruio.js"></script>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <img src="resources/images/brand.svg" alt="Tsuru" width="86" height="18">
+        <span>Open source software released under the BSD 3-Clause license.</span>
+        <nav aria-label="Footer"><a href="https://docs.tsuru.io/">Docs</a><a href="/media/">Media</a><a href="https://github.com/tsuru">GitHub</a></nav>
+      </div>
+    </footer>
+    <script>
+      // Replays the hero session like a live terminal. The static markup stays as the no-JS and reduced-motion version.
+      (() => {
+        const term = document.querySelector('.session pre');
+        if (!term || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        const show = (el, html) => { el.innerHTML = html; el.append(cursor); term.scrollTop = term.scrollHeight; };
+        const line = (cls, html = '') => {
+          const el = document.createElement('span');
+          el.className = cls ? 'ln ' + cls : 'ln';
+          term.append(el);
+          show(el, html);
+          return el;
+        };
+        const type = async (el, prefix, text, speed) => {
+          for (let i = 1; i <= text.length; i++) {
+            show(el, prefix + esc(text.slice(0, i)));
+            await sleep(speed + Math.random() * speed);
+          }
+        };
+        const cmd = async text => { await type(line(), '<span class="p">$</span> ', text, 16); await sleep(450); };
+        const act = text => line('', '<span class="a"> ---&gt;</span> ' + esc(text));
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+        const pods = ['x2k9p', 'm7q4z', 'r8d2w', 'c5n7v', 'h3j6t', 'q9w1e'];
+        const reqs = [['POST', '/checkout', 201], ['GET', '/cart', 200], ['GET', '/products/42', 200], ['GET', '/healthcheck', 200], ['POST', '/cart/items', 201]];
+
+        async function session() {
+          term.textContent = '';
+          await sleep(500);
+          await type(line('you'), '<b>&gt;</b> ', 'ship the checkout fix and get it ready for Friday', 30);
+          await sleep(800);
+          line('say', "I'll deploy this directory to <em>shop</em>, then raise the autoscale limit.");
+          await sleep(1000);
+
+          await cmd('tsuru deploy -a shop .');
+          line('out', "Deploying using app's platform...");
+          await sleep(400);
+          const upload = line('out');
+          for (let p = 0; p <= 100; p += 12.5) {
+            show(upload, 'Uploading files (0.42MB)... ' + p.toFixed(2) + '%' + (p < 100 ? ' (' + (0.16 + Math.random() * 0.08).toFixed(2) + 'MB/s)' : ''));
+            await sleep(200);
+          }
+          for (let d = 0; d < 4; d++) {
+            show(upload, 'Uploading files (0.42MB)... 100.00% Processing' + '.'.repeat(d));
+            await sleep(400);
+          }
+          line('sec', '---- Starting container image build for app "shop" ----');
+          await sleep(300);
+          act('Starting container image build');
+          await sleep(1800);
+          act('Container image build finished');
+          await sleep(500);
+          line('sec', '---- Updating units [web] [version 42] ----');
+          await sleep(300);
+          act('Waiting for units to be ready [web] [version 42]');
+          await sleep(700);
+          act('6 of 6 new units created');
+          for (const n of [2, 4, 6]) {
+            await sleep(650);
+            act(n + ' of 6 new units ready');
+          }
+          await sleep(400);
+          act('All units ready');
+          await sleep(300);
+          line('ok', 'OK');
+          await sleep(1100);
+
+          // the simplified view (-s) of tsuru-client, as its template prints it, without the internal address line that does not fit the box
+          await cmd('tsuru info -a shop -s');
+          const info = [
+            'Application:  shop',
+            'Created by:   ana@acme.com',
+            'Platform:     python',
+            'Plan:         c1m1',
+            'Pool:         prod (kubernetes | cluster: datacenter-rj)',
+            'Teams:        store (owner)',
+            '',
+            'Cluster External Addresses:  http://shop.acme.com (cname)',
+            '                             http://shop.prod.acme.com',
+            '',
+            'Units: 6',
+          ];
+          for (const text of info) { line('', esc(text) || ' '); await sleep(30); } // ' ' keeps blank lines visible
+          for (const text of [
+            '+-----------+-------+----------+---------------+------------+',
+            '| Process   | Ready | Restarts | Avg CPU (abs) | Avg Memory |',
+            '+-----------+-------+----------+---------------+------------+',
+            '| web (v42) | 6/6   | 0        | 18%           | 142Mi      |',
+            '+-----------+-------+----------+---------------+------------+',
+          ]) { line('tbl', esc(text).replace(/[+|-]+/g, m => '<span class="b">' + m + '</span>')); await sleep(30); }
+          await sleep(3200);
+
+          await cmd('tsuru autoscale set -a shop -p web \\\n    --cpu 60% --min 2 --max 40');
+          line('out', 'Unit auto scale successfully set.');
+          await sleep(1000);
+
+          await cmd('tsuru log -a shop -f --no-date');
+          for (let i = 0; i < 16; i++) {
+            const [method, path, status] = pick(reqs);
+            line('', '<span class="src">[web][shop-web-6d8f7c9b4-' + pick(pods) + ']:</span> ' + method + ' ' + path + ' ' + status + ' ' + (18 + Math.floor(Math.random() * 60)) + 'ms');
+            await sleep(250 + Math.random() * 900);
+          }
+          await sleep(1500);
+        }
+
+        document.fonts.ready.then(async () => {
+          term.style.height = term.offsetHeight + 'px'; // keep the static size, so the page does not jump
+          term.closest('.session').classList.add('live');
+          for (;;) await session();
+        });
+      })();
+    </script>
+    <link rel="stylesheet" media="print" href="resources/styles/print.css">
   </body>
 </html>
